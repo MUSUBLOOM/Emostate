@@ -2,7 +2,9 @@
 
 **If an AI changes in a way it has never experienced before, can it remember what happened? If it encounters that change again, could it eventually define a new emotion of its own?**
 
-Think about waiting outside a job interview. Before you say a word, your heart is racing and the opening line you rehearsed has slipped your mind. That is what nervousness can do to you from the inside. **Emostate’s goal is for emotions to change an AI from the inside, too.** What happens to it should affect what comes to mind and how it responds, even when nobody has told it to act nervous.
+**Emostate’s goal is for emotions to arise from changes inside the AI itself.** Human hormone regulation offers an analogy. After a stressful event has passed, hormone levels can take time to settle. The body’s response to the next event depends in part on the state the previous one left behind.
+
+Emostate borrows this principle in software. It tracks four values across conversations (load, trust, drive and stability). An interaction can shift them, and the shifts can persist and gradually fade. These values have consequences for the next turn. For example, when load is high relative to the character’s own history, fewer recent memory notes are passed to the reply model. [Regulation in code](emostate/lib/hormones.mjs) · [How load affects recall](emostate/lib/emotion.mjs)
 
 <a id="how-an-emotional-response-takes-shape"></a>
 
