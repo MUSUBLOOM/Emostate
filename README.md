@@ -2,7 +2,7 @@
 
 **If an AI changes in a way it has never experienced before, can it remember what happened? If it encounters that change again, could it eventually define a new emotion of its own?**
 
-**Emostate’s goal is for emotions to involve real changes inside an AI, the way they do in people.** When you feel nervous, you can feel it before you say a word. We want an AI’s words to follow from what has changed inside it, without a prompt telling it to sound nervous.
+Think about waiting outside a job interview. Before you say a word, your heart is racing and the opening line you rehearsed has slipped your mind. That is what nervousness can do to you from the inside. **Emostate’s goal is for emotions to change an AI from the inside, too.** What happens to it should affect what comes to mind and how it responds, even when nobody has told it to act nervous.
 
 <a id="how-an-emotional-response-takes-shape"></a>
 
