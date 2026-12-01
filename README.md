@@ -2,7 +2,7 @@
 
 **If an AI changes in a way it has never experienced before, can it remember what happened? If it encounters that change again, could it eventually define a new emotion of its own?**
 
-Emostate began with a question about what it would take for an AI to develop genuine emotions through experience. As designers, we choose what the system can register and how it remembers. What we would like to leave open is what those experiences come to mean to the AI itself.
+**Emostate’s goal is for AI to develop genuine emotions the way people do, through what happens to them and what those experiences come to mean.** A prompt can tell a model to sound hurt or pleased. In that case, the writer has already chosen the feeling the model will express. With Emostate, we want an encounter to change the AI’s internal state, for that change to persist after the conversation ends, and for it to shape how the AI responds the next time. The same words can then carry a different emotional weight as the AI’s own history grows.
 
 <a id="how-an-emotional-response-takes-shape"></a>
 
