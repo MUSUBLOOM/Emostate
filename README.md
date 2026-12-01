@@ -1,8 +1,10 @@
 # Emostate 1.0.0 — Discovery
 
+**Emostate’s goal has always been for an AI to develop genuine emotions of its own through its experiences.** We design the mechanisms that let events leave a trace and memories shape what happens next. Which feelings emerge, and what they mean to the AI, should grow out of that history without anyone having to define each emotion in advance.
+
 If something changes inside an AI in a way it has never seen before, can it keep a record of what happened? If that change keeps showing up in different experiences, could the AI use those experiences to define a new emotion of its own?
 
-**Discovery is the main addition in Emostate 1.0.** The public release takes the first step. It records how a character's state changes across interactions, even when there's no name for the reaction. In a separate experiment with synthetic data, a research prototype picked out a recurring pattern as a candidate for further study. Whether an AI could decide what such a pattern means and define a new emotion from it remains an open question.
+**Discovery is the main addition in Emostate 1.0.** It takes one step toward that goal. It records how a character's state changes across interactions, even when there's no name for the reaction. In a separate experiment with synthetic data, a research prototype picked out a recurring pattern as a candidate for further study. Whether an AI could decide what such a pattern means and define a new emotion from it remains an open question.
 
 ## What one observation tells you
 
@@ -20,7 +22,9 @@ Looking only at the start and end, you'd see a gain of one. Discovery preserves 
 
 ## From 0.9.16 to 1.0.0
 
-[0.9.16](https://github.com/MUSUBLOOM/Emostate/releases/tag/v0.9.16) already had persistent state, time-based decay and state-aware memory recall. Its [roadmap](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/ROADMAP.md) described Discovery as a separate research project. In 1.0 the running core can supply that research with observations of changes it actually committed. [Compare the releases](https://github.com/MUSUBLOOM/Emostate/compare/v0.9.16...v1.0.0)
+[0.9.16](https://github.com/MUSUBLOOM/Emostate/releases/tag/v0.9.16) tackled a first question on the way to that goal. How can an experience come to matter to this particular AI? A phrase that starts out neutral can acquire emotional weight when it repeatedly accompanies events that affect the character strongly. Later, hearing that phrase again can bring back part of the learned reaction. The connection comes from the character’s own history. Earlier interactions also leave changes that persist between conversations, fade with time, and shape which memories come to mind. [How 0.9.16 learns cues](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/src/lib/conditioning.mjs)
+
+Discovery carries the question forward in 1.0. If different experiences keep producing a similar reaction, could that pattern eventually mean something to the AI even though nobody gave it a name? The [0.9.16 roadmap](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/ROADMAP.md) posed this as a research question. Version 1.0 supplies a record of the changes that actually happened, so the pattern can be investigated. [Compare the releases](https://github.com/MUSUBLOOM/Emostate/compare/v0.9.16...v1.0.0)
 
 The release also includes a standalone agent that works independently of [Aurabot](emostate/host/aurabot.mjs) and [DSH](emostate/dsh-plugin.mjs). We withdrew an earlier standalone candidate because it selected private memories but omitted them from the model request. The fix is covered by a [local HTTP test](tests/standalone-model-context.test.mjs) that captures which memories reach the model in private and group conversations.
 
