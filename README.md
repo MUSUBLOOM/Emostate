@@ -1,5 +1,7 @@
 # Emostate 1.0.0 — Discovery
 
+[Project goal](#emostate-100--discovery) · [How 0.9.16 works](#0916-laid-the-groundwork-for-an-emotional-response) · [The naming question](#what-happens-when-the-names-run-out) · [Discovery](#discovery) · [What ships in 1.0](#what-ships-in-10)
+
 Emostate aims to give an AI the capacity to develop emotions of its own, much as people do. A model can already write a convincing angry reply when a prompt asks it to. Emostate starts a step earlier. Something happens to the AI, it changes internally, and those changes help shape the reply it gives.
 
 <a id="how-an-emotional-response-takes-shape"></a>
