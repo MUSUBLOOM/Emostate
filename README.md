@@ -1,8 +1,8 @@
 # Emostate 1.0.0 — Discovery
 
-Imagine telling a chat character, “Take your time.” By the end of the exchange its trust is a little higher. How much changed during the quiet, and how much when it processed your words? If it happened again a week later, how would you know?
+If something changes inside an AI in a way it has never seen before, can it keep a record of what happened? If that change keeps showing up in different experiences, could the AI use those experiences to define a new emotion of its own?
 
-**Discovery is the main addition in 1.0.** Earlier versions gave the character a state that persisted between conversations. Discovery gives you a record of how that state changes, so you can investigate reactions that recur across different occasions, even when you don't yet have a name for them.
+**Discovery is the main addition in Emostate 1.0.** The public release takes the first step. It records how a character's state changes across interactions, even when there's no name for the reaction. In a separate experiment with synthetic data, a research prototype picked out a recurring pattern as a candidate for further study. Whether an AI could decide what such a pattern means and define a new emotion from it remains an open question.
 
 ## What one observation tells you
 
@@ -16,7 +16,7 @@ Here's a small example using a made-up trust score. The numbers are inputs to a 
 
 Looking only at the start and end, you'd see a gain of one. Discovery preserves the **drop of one during the pause** and the **rise of two during the interaction**. You can look for that sequence on another day. If the same saved observation gets delivered twice after a restart, it still counts as one occasion. [Observation format](emostate/lib/observation-event.mjs) · [Replay test](tests/discovery-peer.test.mjs)
 
-**Discovery is off by default.** When enabled, the core saves an eligible observation together with the state change from its designated user's interaction. A separate receiver acknowledges it after writing it to a local ledger. The ledger stores numeric changes, timestamps and opaque identifiers. The message text stays out of it. In 1.0, readers can interpret the records for themselves. Automatic pattern recognition and naming remain research questions. [Host tests](tests/discovery-host.test.mjs) · [Ledger](emostate/discovery/ledger.mjs)
+**Discovery is off by default.** When enabled, the core saves an eligible observation together with the state change from its designated user's interaction. A separate receiver acknowledges it after writing it to a local ledger. The ledger stores numeric changes, timestamps and opaque identifiers. The message text stays out of it. [Host tests](tests/discovery-host.test.mjs) · [Ledger](emostate/discovery/ledger.mjs)
 
 ## From 0.9.16 to 1.0.0
 
