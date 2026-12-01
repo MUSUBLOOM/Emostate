@@ -1,0 +1,19 @@
+{
+  "id": "emostate",
+  "name": "Emostate",
+  "version": "1.0.0-preview.1",
+  "description": "Emotional state, relationships and long-term memory for a single-owner chat bot.",
+  "category": "social",
+  "tags": [
+    "emotion",
+    "state",
+    "memory"
+  ],
+  "author": "MUSUBLOOM",
+  "api": 1,
+  "minPluginVersion": "1.2.0",
+  "requires": [],
+  "capabilities": [
+    "filesystem"
+  ]
+}

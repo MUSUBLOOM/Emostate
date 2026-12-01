@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+.env
+.env.*
+data/
+modules-data/
+logs/
+.discovery-identity.json
+.emostate-owner-v1
+state.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+journal.jsonl
+*.zip
+*.zip.sha256
