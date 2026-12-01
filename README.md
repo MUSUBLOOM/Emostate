@@ -6,7 +6,9 @@ Emostate began with the aim of letting an AI develop genuine emotions through it
 
 ## How an emotional response takes shape
 
-Version 0.9.16 described and implemented the basic mechanism. A character interprets an encounter in light of its current state. That encounter can alter its trust or strain, and some of the change carries over into the next conversation. Even an ordinary phrase can acquire emotional weight if it repeatedly accompanies experiences that matter to the character. Its history shapes what it recalls and how it receives the same words next time. [The 0.9.16 design](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/README.md#core-mechanisms)
+Version 0.9.16 introduced Emostate’s basic model of how an emotional response forms. The character has an internal state that persists from one conversation to the next. When something happens, the model assesses the event in light of that state. The core checks the proposed changes, limits their size and saves them. As time passes, some effects fade while others linger.
+
+An emotion is read from the resulting combination of changes. The same words can therefore land differently depending on what happened earlier. The character’s current state shapes which memories come to mind and is carried into the next model request, where the model decides what to say. In 0.9.16 the dimensions and emotion vocabulary were defined in code. What unfolded within them depended on the character’s experiences. [Original design](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/README.md#core-mechanisms) · [How the state is interpreted](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/src/lib/emotion.mjs)
 
 <a id="what-one-observation-tells-you"></a>
 <a id="from-0916-to-100"></a>
