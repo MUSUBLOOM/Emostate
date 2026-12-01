@@ -4,7 +4,7 @@
 
 Emostate aims to give an AI the capacity to develop emotions of its own. A model can already write a convincing angry reply when a prompt asks it to. Emostate starts a step earlier. Something happens to the AI, it changes internally, and those changes help shape the reply it gives. Version 1.0 adds Discovery’s optional observation layer, which records how the AI’s internal state changes across interactions.
 
-Emostate borrows ideas from biology without using human emotions as the yardstick. The goal is to see what emotional patterns an AI can develop as its experiences shape its internal state over time. Those patterns can matter to how it responds even if there’s no human word for them. Emotions can shape how the AI responds, but they must not take away the capabilities it has as an AI.
+Emostate borrows ideas from biology without using human emotions as the yardstick. The goal is to see what emotional patterns an AI can develop as its experiences shape its internal state over time. Those patterns can matter to how it responds even if there’s no human word for them. Emotions should shape how an AI responds without compromising its ability to remember, reason, or solve problems.
 
 <a id="how-an-emotional-response-takes-shape"></a>
 <a id="0916--how-an-emotional-response-forms"></a>
