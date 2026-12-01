@@ -1,21 +1,35 @@
-# Emostate 1.0.0
+# Emostate 1.0.0 — Discovery
 
-Emostate keeps a chat character's state across conversations. The core appraises interactions, updates the state, and selects what the model sees on a later turn. Version 1.0.0 is a source-only release for reading the code, running the public tests locally, and giving feedback.
+Imagine telling a chat character, “Take your time.” By the end of the exchange its trust is a little higher. How much changed during the quiet, and how much when it processed your words? If it happened again a week later, how would you know?
+
+**Discovery is the main addition in 1.0.** Earlier versions gave the character a state that persisted between conversations. Discovery gives you a record of how that state changes, so you can investigate reactions that recur across different occasions, even when you don't yet have a name for them.
+
+## What one observation tells you
+
+Here's a small example using a made-up trust score. The numbers are inputs to a demonstration. A particular phrase has no fixed score.
+
+| Moment | Trust |
+| --- | ---: |
+| Before accounting for the time that passed | 4 |
+| After accounting for that time | 3 |
+| After the character assessed the interaction | 5 |
+
+Looking only at the start and end, you'd see a gain of one. Discovery preserves the **drop of one during the pause** and the **rise of two during the interaction**. You can look for that sequence on another day. If the same saved observation gets delivered twice after a restart, it still counts as one occasion. [Observation format](emostate/lib/observation-event.mjs) · [Replay test](tests/discovery-peer.test.mjs)
+
+**Discovery is off by default.** When enabled, the core saves an eligible observation together with the state change from its designated user's interaction. A separate receiver acknowledges it after writing it to a local ledger. The ledger stores numeric changes, timestamps and opaque identifiers. The message text stays out of it. In 1.0, readers can interpret the records for themselves. Automatic pattern recognition and naming remain research questions. [Host tests](tests/discovery-host.test.mjs) · [Ledger](emostate/discovery/ledger.mjs)
 
 ## From 0.9.16 to 1.0.0
 
-[Version 0.9.16](https://github.com/MUSUBLOOM/Emostate/releases/tag/v0.9.16) introduced the core as an Aurabot module. It already kept state between conversations, let that state change over time, and used the character's own load history to decide how many memories to recall. The [original design notes](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/README.md#4-state-aware-recall) explain that rule.
+[0.9.16](https://github.com/MUSUBLOOM/Emostate/releases/tag/v0.9.16) already had persistent state, time-based decay and state-aware memory recall. Its [roadmap](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/ROADMAP.md) described Discovery as a separate research project. In 1.0 the running core can supply that research with observations of changes it actually committed. [Compare the releases](https://github.com/MUSUBLOOM/Emostate/compare/v0.9.16...v1.0.0)
 
-In 1.0.0 you can follow the same rule all the way to the model without Aurabot or DSH. The [standalone test](tests/standalone-model-context.test.mjs) sends the same private message with the same current load and varies only the load history. With a historical median above the current load, the model receives two memory notes and two solitary thoughts. With a median below it, only the newest of each reaches the model. A group message carries none of those private entries. The test captures the actual HTTP requests at a local endpoint. [Compare the two releases](https://github.com/MUSUBLOOM/Emostate/compare/v0.9.16...v1.0.0).
+The release also includes a standalone agent that works independently of [Aurabot](emostate/host/aurabot.mjs) and [DSH](emostate/dsh-plugin.mjs). We withdrew an earlier standalone candidate because it selected private memories but omitted them from the model request. The fix is covered by a [local HTTP test](tests/standalone-model-context.test.mjs) that captures which memories reach the model in private and group conversations.
 
-**Discovery is an optional state-observation layer, off by default.** In 0.9.16, Discovery was a separate research project. Version 1.0.0 includes the observation receiver. The bot can still appraise messages, update state, and recall memories with Discovery off. When enabled, the core saves an eligible appraisal and its pending observation together. A separate receiver writes the observation to SQLite before acknowledging it. [Core](emostate/index.mjs) · [Context selection](emostate/lib/emotion.mjs) · [Outbox](emostate/lib/observation-outbox.mjs) · [Ledger](emostate/discovery/ledger.mjs)
+## Explore the source
 
-**Why we withdrew the standalone candidate.** The core assembled private state, but the standalone chat agent omitted it from the actual model request. Changing only the load history could select different memories and thoughts while sending identical requests. Version 1.0.0 includes the fix. The regression test captures requests at a local HTTP model endpoint, checks that only the older note and thought differ, and checks that group messages receive neither. The test uses synthetic inputs. [Standalone agent](standalone/agent.mjs) · [HTTP regression test](tests/standalone-model-context.test.mjs)
-
-The standalone path works independently of Aurabot and DSH. The repository also contains [Aurabot](emostate/host/aurabot.mjs) and [DSH](emostate/dsh-plugin.mjs) integrations. The public tests run from this directory with Node.js 22.x (22.13 or later) or 24.x.
+This is a source-only release. To see Discovery handle a committed observation and recover from a lost confirmation, run the two public tests below with Node.js 22.x (22.13 or later) or 24.x.
 
 ```sh
-node --test tests/*.test.mjs
+node --test tests/discovery-host.test.mjs tests/discovery-peer.test.mjs
 ```
 
-Feedback is welcome in [GitHub Issues](https://github.com/MUSUBLOOM/Emostate/issues). The [source release permission](LICENSE) covers reading the code, running the tests locally, and submitting feedback.
+The full suite runs with `node --test tests/*.test.mjs`. The [license](LICENSE) covers reading the code, running the included tests locally, and submitting feedback. You're welcome to share what you find in [GitHub Issues](https://github.com/MUSUBLOOM/Emostate/issues).
