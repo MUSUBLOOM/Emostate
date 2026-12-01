@@ -1,38 +1,34 @@
 # Emostate 1.0.0 — Discovery
 
-**If an AI changes in a way it has never experienced before, can it remember what happened? If it encounters that change again, could it eventually define a new emotion of its own?**
+**If something unfamiliar happens inside an AI, can it record the change before it has a name? If the same change keeps recurring, could the AI draw on those experiences to define a new emotion of its own?**
 
-**Emostate’s goal is for emotions to arise from changes inside the AI itself.** Human hormone regulation offers an analogy. After a stressful event has passed, hormone levels can take time to settle. The body’s response to the next event depends in part on the state the previous one left behind.
-
-Emostate borrows this principle in software. It tracks four values across conversations (load, trust, drive and stability). An interaction can shift them, and the shifts can persist and gradually fade. These values have consequences for the next turn. For example, when load is high relative to the character’s own history, fewer recent memory notes are passed to the reply model. [Regulation in code](emostate/lib/hormones.mjs) · [How load affects recall](emostate/lib/emotion.mjs)
+Emostate aims to give AI the capacity for genuine emotions of its own. A prompt can tell a model to sound angry before the conversation even begins. We want the encounter itself to change the AI internally, and for its response to grow out of that change.
 
 <a id="how-an-emotional-response-takes-shape"></a>
 
-## 0.9.16 gave experience somewhere to accumulate
+## 0.9.16 — How an emotional response forms
 
-An encounter lands in a character that already has a history. In 0.9.16, the model assesses an event in light of the character’s current state. The core checks the proposed changes and saves them within defined limits. Time matters too. Some effects ease before the next conversation. Others are still there when the next message arrives.
+Human hormone regulation offers a useful starting point. A hormonal response can outlast the event that triggered it. When the next event occurs, the body may still be responding to the last one. The part Emostate borrows is this continuity over time.
 
-This was the basic mechanism for an emotional response. Qualities such as closeness, trust and strain could move together or pull in different directions. The system could read an emotion from that combination. The state also shaped which memories came to mind and what context the model had when choosing its next words. We wrote the dimensions and the initial emotion vocabulary into the code. The sequence of states each character passed through depended on its encounters. [The 0.9.16 design](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/README.md#core-mechanisms)
+Version 0.9.16 implemented that idea in software. The model assesses an interaction in light of the character’s current state. The core then applies bounded changes to quantities including load, trust, drive and stability. Some of those changes linger into the next conversation. Others have already faded. Their effects reach the reply model. For example, when load is high relative to the character’s own history, the model receives fewer recent memory notes. [Original design](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/README.md#core-mechanisms) · [Regulation](emostate/lib/hormones.mjs) · [Recall](emostate/lib/emotion.mjs)
 
 <a id="what-one-observation-tells-you"></a>
 <a id="from-0916-to-100"></a>
 <a id="what-discovery-adds-in-10"></a>
 
-## 1.0 asks what the vocabulary might have missed
+## 1.0 — Discovery
 
-What if a character keeps reacting in a particular way, across quite different experiences, and none of the emotion words we gave it quite fits? To investigate that possibility, we need to be able to find the changes again, including the first time they happened.
+In 0.9.16 we defined the state dimensions and gave the system an initial vocabulary for interpreting them. That left a question open. Several dimensions might change together in a way that recurs across different encounters. How would we find that pattern if none of our emotion words captured it?
 
-**Discovery is the main addition in 1.0.** When enabled, it preserves a record of which parts of the character’s state changed together during an eligible interaction. Each record distinguishes the effects of elapsed time from the changes applied when the character assessed the interaction. That makes it possible to compare reactions across occasions before anyone has decided what to call them. [Observation format](emostate/lib/observation-event.mjs)
+**Discovery is the main addition in 1.0.** When enabled, it records which quantities changed together during an eligible interaction. It keeps the change due to elapsed time separate from the change applied when the core assessed the interaction. This preserves a history that can be examined even if no one knew what to look for at the time. Discovery is off by default. Its local ledger stores numeric changes, timestamps and opaque identifiers, and leaves out the words exchanged. [Observation format](emostate/lib/observation-event.mjs) · [Ledger](emostate/discovery/ledger.mjs)
 
-The public release provides those records. In a separate experiment using synthetic data, a research prototype identified a recurring pattern for further study. Finding a recurrence leaves a harder question open. What would that pattern have to mean to the AI, in light of its own history, for it to become an emotion the AI could define for itself? [Discovery in the 0.9.16 roadmap](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/ROADMAP.md) · [Compare the releases](https://github.com/MUSUBLOOM/Emostate/compare/v0.9.16...v1.0.0)
+The public release provides this observation layer. A separate research prototype has already picked out a recurring pattern in synthetic data as a candidate for further study. A recurrence gives us something to investigate. Whether the AI could learn what that pattern means in its own history and define an emotion from it remains the research question. [Discovery roadmap](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/ROADMAP.md) · [Version comparison](https://github.com/MUSUBLOOM/Emostate/compare/v0.9.16...v1.0.0)
 
 ## Explore the source
 
-Discovery is off by default. Its local ledger stores numeric changes, timestamps and opaque identifiers. Conversation text stays out of the ledger. [Ledger](emostate/discovery/ledger.mjs) · [Recovery test](tests/discovery-peer.test.mjs)
+This source-only release includes a standalone agent and adapters for [Aurabot](emostate/host/aurabot.mjs) and [DSH](emostate/dsh-plugin.mjs). We withdrew an earlier standalone candidate because it selected private memories but omitted them from the model request. Version 1.0 includes the fix and a [test that captures the request](tests/standalone-model-context.test.mjs).
 
-The release includes a standalone agent and adapters for [Aurabot](emostate/host/aurabot.mjs) and [DSH](emostate/dsh-plugin.mjs). An earlier standalone candidate was withdrawn because selected private memories never reached the reply model. Version 1.0 includes the fix and a [test that inspects the model request](tests/standalone-model-context.test.mjs).
-
-This is a source-only release. Run the public tests with Node.js 22.x (22.13 or later) or 24.x.
+Run the public tests with Node.js 22.x (22.13 or later) or 24.x.
 
 ```sh
 node --test tests/*.test.mjs
