@@ -1,7 +1,7 @@
 {
   "id": "emostate",
   "name": "Emostate",
-  "version": "1.0.0-preview.1",
+  "version": "1.0.0",
   "description": "Emotional state, relationships and long-term memory for a single-owner chat bot.",
   "category": "social",
   "tags": [

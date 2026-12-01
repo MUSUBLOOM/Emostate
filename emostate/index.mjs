@@ -239,7 +239,7 @@ export function decay(s, now = Date.now()) {
   return s
 }
 
-const VERSION = '1.0.0-preview.1'
+const VERSION = '1.0.0'
 let lastMechLogAt = 0
 
 export function classifyOwnerFact({ text, chatId, ownerQQ, messageId } = {}) {
