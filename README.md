@@ -2,7 +2,7 @@
 
 **If an AI changes in a way it has never experienced before, can it remember what happened? If it encounters that change again, could it eventually define a new emotion of its own?**
 
-**We want AI to have feelings of its own, like a person.** Tell a chatbot to act sad and it can write a sad reply. You chose that feeling for it. With Emostate, we want the AI to have its own reason to feel sad or happy, even when nobody tells it how to feel.
+**Emostate’s goal is for emotions to involve real changes inside an AI, the way they do in people.** When you feel nervous, you can feel it before you say a word. We want an AI’s words to follow from what has changed inside it, without a prompt telling it to sound nervous.
 
 <a id="how-an-emotional-response-takes-shape"></a>
 
