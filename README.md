@@ -20,11 +20,17 @@ If something unfamiliar happens inside the AI, can it record the change before i
 
 <a id="what-one-observation-tells-you"></a>
 
-## Discovery
+<a id="discovery"></a>
 
-Discovery starts by recording which parts of the AI’s state changed together. It keeps changes caused by the passage of time separate from changes caused by the AI’s assessment of an encounter. That makes it possible to look back across encounters for a recurring pattern, even if nobody thought to name it beforehand.
+## How Discovery looks for an unfamiliar pattern
 
-A separate research prototype found one such candidate in synthetic data. Working out what a pattern means across the AI’s own history, and whether it deserves a new emotion name, remains an open question. [Discovery roadmap](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/ROADMAP.md)
+**1. Record what changed in one encounter.** When observation is enabled, Emostate 1.0 records how far each emotional and regulatory value rose or fell when the AI assessed the encounter. It also records where the four regulatory values ended up. Changes that happened while time passed are recorded separately. This lets us ask which values moved together in response to this particular encounter. [Observation format](emostate/lib/observation-event.mjs)
+
+**2. Compare it with the AI’s own history.** A separate research prototype first collects at least 20 observations to learn what changes have been typical for this AI. It then compares a new combination with the closest ones it has seen. If even the closest match is unusually far away, it sets the observation aside to see whether anything like it happens again.
+
+**3. Look for the same change on another occasion.** If a different experience produces a similar unfamiliar combination, the prototype groups the two observations as a candidate. Replaying the same experience adds no evidence. To recognize the pattern on later encounters, the prototype requires at least five distinct occasions across at least three days. It also checks that the changes stay similar across days and remain distinguishable from familiar patterns.
+
+In one test with 25 synthetic observations, the prototype found one candidate. That gives us a pattern we can point to and look for again. What it means to the AI, and whether the AI could eventually give it an emotion name of its own, are still open questions. The public 1.0 release supplies the records in step 1. Steps 2 and 3 were tested in the separate prototype. [Discovery roadmap](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/ROADMAP.md)
 
 <a id="what-discovery-adds-in-10"></a>
 
