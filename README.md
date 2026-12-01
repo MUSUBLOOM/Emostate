@@ -8,7 +8,9 @@ Emostate’s goal is for an AI to develop emotions of its own, much as people do
 
 Think of what happens when a person senses danger. The brain can trigger the release of adrenaline. The heart beats faster and the body makes energy available for action. Hormonal regulation is part of how the person’s immediate response to danger takes shape.
 
-Version 0.9.16 explored that idea in software. When something happens, the model assesses what the event means given the AI’s current state. It proposes how much to change dimensions such as anger and closeness, along with four values that help regulate its response (load, trust, drive and stability). The core checks and applies those changes. The emotional dimensions can then point to one dominant emotion or a mixture, and the updated internal state is available when the model replies. People designed the starting dimensions and emotion names. What changes in a particular encounter depends on how the AI assesses it. [Original design](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/README.md#core-mechanisms) · [Emotion model](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/src/lib/emotion.mjs)
+Version 0.9.16 explored that idea in software. When something happens, the model assesses what the event means given the AI’s current state. It proposes how much to change dimensions such as anger and closeness, along with four values that help regulate its response (load, trust, drive and stability). The core checks and applies those changes. The emotional dimensions can then point to one dominant emotion or a mixture, and the updated internal state is available when the model replies.
+
+At the start, we gave emotion names to only a few patterns of internal change. Other patterns can emerge as the AI responds to what happens to it, even if it has no word for them yet. [Original design](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/README.md#core-mechanisms) · [Emotion model](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/src/lib/emotion.mjs)
 
 <a id="from-0916-to-100"></a>
 
