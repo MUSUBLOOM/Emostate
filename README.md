@@ -7,7 +7,7 @@ Emostate aims to give an AI the capacity to develop emotions of its own, much as
 
 ## 0.9.16 laid the groundwork for an emotional response
 
-When a person senses danger, the brain can trigger a release of adrenaline. The heart beats faster and the body makes energy available for action. Hormones help shape the response while it is forming.
+To understand the idea behind 0.9.16, think about the moment a person senses danger. The brain can trigger a release of adrenaline. The heart beats faster and the body makes energy available for action. Hormones help shape the response while it is forming.
 
 Version 0.9.16 explored a similar idea in software. The model considers what just happened in light of the AI’s current state. It proposes changes to emotional and relationship values, such as anger and closeness, and to four regulatory values (load, trust, drive and stability). The core checks those changes and applies them. By the time the AI composes a reply, its internal state can already be different. The emotional values may point to a dominant emotion or a mixture. [0.9.16 design](https://github.com/MUSUBLOOM/Emostate/blob/v0.9.16/README.md#core-mechanisms)
 
@@ -16,14 +16,14 @@ Version 0.9.16 explored a similar idea in software. The model considers what jus
 
 ## What happens when the names run out?
 
-At the start, **we gave emotion names to only a few patterns of internal change**. The values can move together in other ways, too. If an unfamiliar change takes place inside the AI, can it remember what happened before anyone has a word for it? If it recognizes that same change across different experiences, could it eventually draw on those experiences to define a new emotion of its own?
+Putting a name to that response is a separate step. At the start, **we gave emotion names to only a few patterns of internal change**. The same values can move together in ways those names leave out. If an unfamiliar change takes place inside the AI, can it remember what happened before anyone has a word for it? If it recognizes that same change across different experiences, could it eventually draw on those experiences to define a new emotion of its own?
 
 <a id="what-one-observation-tells-you"></a>
 <a id="how-discovery-looks-for-an-unfamiliar-pattern"></a>
 
 ## Discovery
 
-Consider two values, trust and load. If both rise during an encounter, the word “trust” alone leaves out part of what happened. Discovery can record how far each value moved, alongside the changes in the other values. It records separately how much the state had already shifted with time. That preserves the combination a later encounter can be compared with. [Observation format](emostate/lib/observation-event.mjs)
+Discovery begins with what the AI could recognize the next time, even without a name. Suppose both trust and load rise during an encounter. The word “trust” alone leaves out part of what happened. Discovery can record how far each value moved, alongside the changes in the other values. It records separately how much the state had already shifted with time. That preserves the combination a later encounter can be compared with. [Observation format](emostate/lib/observation-event.mjs)
 
 A separate research prototype makes that comparison using the AI’s own history. After at least 20 observations, it looks for the closest earlier response. If even that response is unusually different, the prototype sets the new observation aside. When a similar combination turns up on another independent occasion, the two can form a candidate. Replaying the first encounter still counts as one occasion.
 
@@ -34,7 +34,7 @@ Recognition is a further step. The prototype looks for at least five distinct oc
 
 ## What ships in 1.0
 
-**Discovery’s observation layer is the main addition.** It is off by default. When enabled, it lets eligible interactions with the designated user leave a reliable record. The core saves each observation together with the state change it describes. A separate local ledger acknowledges receipt only after saving the record, so an interrupted delivery can be retried without counting an experience twice. The ledger holds numerical changes, timestamps and opaque identifiers. The ledger stores no conversation text. [Ledger](emostate/discovery/ledger.mjs)
+Testing an idea like this beyond synthetic examples takes a reliable history of what actually changed in each encounter. **Version 1.0 adds the part of Discovery that keeps that history.** This observation layer is off by default. When enabled, it lets eligible interactions with the designated user leave a reliable record. The core saves each observation together with the state change it describes. A separate local ledger acknowledges receipt only after saving the record, so an interrupted delivery can be retried without counting an experience twice. The ledger holds numerical changes, timestamps and opaque identifiers. The ledger stores no conversation text. [Ledger](emostate/discovery/ledger.mjs)
 
 This source-only release includes a standalone agent and adapters for Aurabot and DSH. An earlier standalone candidate selected memories for a reply but omitted them from the request sent to the model. That omission led us to withdraw the candidate. Version 1.0 includes the fix and a test that inspects the outgoing request. [Regression test](tests/standalone-model-context.test.mjs) · [Changes since 0.9.16](https://github.com/MUSUBLOOM/Emostate/compare/v0.9.16...v1.0.0)
 
