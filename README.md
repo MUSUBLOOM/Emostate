@@ -48,4 +48,4 @@ Run the public tests with Node.js 22.x (22.13 or later) or 24.x.
 node --test tests/*.test.mjs
 ```
 
-The license permits reading the source, running the included tests locally and submitting feedback. [License](LICENSE) · [GitHub Issues](https://github.com/MUSUBLOOM/Emostate/issues)
+The source code in this revision is available under the [MIT License](LICENSE). This does not change the notices on earlier release tags or publish private research materials. · [GitHub Issues](https://github.com/MUSUBLOOM/Emostate/issues)
